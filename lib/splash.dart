@@ -1,7 +1,9 @@
 import 'dart:math';
 import 'package:ebook/core/theme/app_colors.dart';
 import 'package:ebook/core/theme/app_text_styles.dart';
+import 'package:ebook/features/onboarding/ui/views/onboarding_page_view.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class AnimatedSplash extends StatefulWidget {
   static const String routeName='/splash';
@@ -47,12 +49,12 @@ class _AnimatedSplashState extends State<AnimatedSplash>
         0.8,
         1.0,
         curve: Curves.easeIn,
-      ), // subtitle يظهر بعد التايتل
+      ),
     );
 
     _controller.forward().whenComplete(() {
       Future.delayed(Duration(milliseconds: 400), () {
-        if (mounted) Navigator.pushReplacementNamed(context, '/home');
+        if (mounted) context.go(OnboardingView.routeName);
       });
     });
   }

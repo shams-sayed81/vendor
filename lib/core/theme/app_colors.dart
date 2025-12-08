@@ -10,7 +10,8 @@ class AppColors {
   static const Color purple = Color(0xff8E24AA);
   static const Color pink = Color(0xffD81B60);
   static const Color emerald = Color(0xff50C878);
-  static const Color teal = Color(0xff00897B);
+  static const Color teal = Color.fromRGBO(5 ,150, 105 ,1);
   static const Color grey = Color(0xffc8bfbf);
+  static const Color red = Color(0xffFF0000);
 
 }

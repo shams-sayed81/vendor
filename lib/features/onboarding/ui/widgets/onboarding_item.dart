@@ -72,7 +72,7 @@ class OnboardingItem extends StatelessWidget {
               Expanded(
                 child: CustomButton(
                   text: isLastPage ? 'Get Started' : 'Next',
-                  onPressed: onNext,
+                  onPressed:isLastPage ? skip: onNext,
                 ),
               ),
               hGap(5),

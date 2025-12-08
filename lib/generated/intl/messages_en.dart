@@ -21,5 +21,34 @@ class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
   final messages = _notInlinedMessages(_notInlinedMessages);
-  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{};
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "agreeTerms": MessageLookupByLibrary.simpleMessage(
+      "I agree to the Terms of Service and Privacy Policy.",
+    ),
+    "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
+      "Already have an account?",
+    ),
+    "createAccount": MessageLookupByLibrary.simpleMessage("Create Account"),
+    "dontHaveAnAccount": MessageLookupByLibrary.simpleMessage(
+      "Don\'t have an account?",
+    ),
+    "email": MessageLookupByLibrary.simpleMessage("Email"),
+    "enterYourPassword": MessageLookupByLibrary.simpleMessage(
+      "Enter your password",
+    ),
+    "forgotPassword": MessageLookupByLibrary.simpleMessage("Forgot password?"),
+    "fullName": MessageLookupByLibrary.simpleMessage("Full name"),
+    "joinToday": MessageLookupByLibrary.simpleMessage("Join Al-Mashreq today"),
+    "login": MessageLookupByLibrary.simpleMessage("Login"),
+    "orContinueWith": MessageLookupByLibrary.simpleMessage("Or continue with"),
+    "orSignUpWith": MessageLookupByLibrary.simpleMessage("Or sign up with"),
+    "password": MessageLookupByLibrary.simpleMessage("Password"),
+    "requiredField": MessageLookupByLibrary.simpleMessage("Required Field "),
+    "signIn": MessageLookupByLibrary.simpleMessage("Sign In"),
+    "signInToContinue": MessageLookupByLibrary.simpleMessage(
+      "Sign in to continue reading",
+    ),
+    "signUp": MessageLookupByLibrary.simpleMessage("Sign up"),
+    "welcomeBack": MessageLookupByLibrary.simpleMessage("Welcome Back"),
+  };
 }

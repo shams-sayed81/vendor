@@ -1,4 +1,5 @@
 import 'package:ebook/core/rouets/router_list.dart';
+import 'package:ebook/features/auth/ui/views/login_view.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -25,7 +26,7 @@ abstract class AppRouter {
 
     _router = GoRouter(
       navigatorKey: navigatorKey,
-      initialLocation: AnimatedSplash.routeName,
+      initialLocation: LoginView.routeName,
       routes: RoutesList.all,
     );
 

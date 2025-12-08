@@ -1,1 +1,20 @@
-{}
+{
+  "requiredField": "حقل مطلوب",
+  "welcomeBack": "مرحبًا بعودتك",
+  "signInToContinue": "سجّل الدخول للمتابعة وقراءة",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "login": "تسجيل الدخول",
+  "enterYourPassword": "أدخل كلمة المرور",
+  "forgotPassword": "نسيت كلمة المرور؟",
+  "orContinueWith": "أو المتابعة باستخدام",
+  "dontHaveAnAccount": "ليس لديك حساب؟",
+  "signUp": "إنشاء حساب",
+  "agreeTerms": "أوافق على شروط الخدمة وسياسة الخصوصية.",
+  "createAccount": "إنشاء حساب",
+  "joinToday": "انضم إلى المشرق اليوم",
+  "fullName": "الاسم الكامل",
+  "orSignUpWith": "أو قم بالتسجيل باستخدام",
+  "alreadyHaveAccount": "لديك حساب بالفعل؟",
+  "signIn": "تسجيل الدخول"
+}

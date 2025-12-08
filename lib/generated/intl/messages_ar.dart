@@ -21,5 +21,36 @@ class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
   final messages = _notInlinedMessages(_notInlinedMessages);
-  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{};
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "agreeTerms": MessageLookupByLibrary.simpleMessage(
+      "أوافق على شروط الخدمة وسياسة الخصوصية.",
+    ),
+    "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
+      "لديك حساب بالفعل؟",
+    ),
+    "createAccount": MessageLookupByLibrary.simpleMessage("إنشاء حساب"),
+    "dontHaveAnAccount": MessageLookupByLibrary.simpleMessage("ليس لديك حساب؟"),
+    "email": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
+    "enterYourPassword": MessageLookupByLibrary.simpleMessage(
+      "أدخل كلمة المرور",
+    ),
+    "forgotPassword": MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
+    "fullName": MessageLookupByLibrary.simpleMessage("الاسم الكامل"),
+    "joinToday": MessageLookupByLibrary.simpleMessage("انضم إلى المشرق اليوم"),
+    "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+    "orContinueWith": MessageLookupByLibrary.simpleMessage(
+      "أو المتابعة باستخدام",
+    ),
+    "orSignUpWith": MessageLookupByLibrary.simpleMessage(
+      "أو قم بالتسجيل باستخدام",
+    ),
+    "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
+    "requiredField": MessageLookupByLibrary.simpleMessage("حقل مطلوب"),
+    "signIn": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+    "signInToContinue": MessageLookupByLibrary.simpleMessage(
+      "سجّل الدخول للمتابعة وقراءة",
+    ),
+    "signUp": MessageLookupByLibrary.simpleMessage("إنشاء حساب"),
+    "welcomeBack": MessageLookupByLibrary.simpleMessage("مرحبًا بعودتك"),
+  };
 }

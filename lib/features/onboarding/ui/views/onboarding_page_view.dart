@@ -1,4 +1,5 @@
 import 'package:ebook/core/theme/app_colors.dart';
+import 'package:ebook/features/auth/ui/views/login_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -76,8 +77,7 @@ class _OnboardingViewState extends State<OnboardingView> {
           return OnboardingItem(
             onboardingModel: model,
             onNext: goNext,
-            /////// home screen instead
-            skip: () => context.go(OnboardingView.routeName),
+            skip: () => context.go(LoginView.routeName),
             isLastPage: index == pages.length - 1,
             controller: pageController,
           );

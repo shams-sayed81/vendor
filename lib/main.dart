@@ -6,8 +6,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'core/cubit/language/language_cubit.dart';
 
 import 'core/rouets/app_router.dart';
-import 'features/onboarding/ui/views/onboarding_page_view.dart';
 import 'generated/l10n.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -68,7 +68,7 @@ class MyApp extends StatelessWidget {
                   data: MediaQuery.of(
                     context,
                   ).copyWith(textScaler: TextScaler.linear(1.0)),
-                  child:OnboardingView(),
+                  child:widget!,
                 );
               },
             );

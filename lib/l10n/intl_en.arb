@@ -1,1 +1,20 @@
-{}
+{
+  "requiredField": "Required Field ",
+  "welcomeBack": "Welcome Back",
+  "signInToContinue": "Sign in to continue reading",
+  "email": "Email",
+  "password": "Password",
+  "login": "Login",
+  "enterYourPassword": "Enter your password",
+  "forgotPassword": "Forgot password?",
+  "orContinueWith": "Or continue with",
+  "dontHaveAnAccount": "Don't have an account?",
+  "signUp": "Sign up",
+  "agreeTerms": "I agree to the Terms of Service and Privacy Policy.",
+  "createAccount": "Create Account",
+  "joinToday": "Join Al-Mashreq today",
+  "fullName": "Full name",
+  "orSignUpWith": "Or sign up with",
+  "alreadyHaveAccount": "Already have an account?",
+  "signIn": "Sign In"
+}

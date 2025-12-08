@@ -31,7 +31,7 @@ class CustomButton extends StatelessWidget {
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
-          disabledBackgroundColor: color,
+          disabledBackgroundColor: color?.withValues(alpha: 0.4),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadiusGeometry.circular(radius),
           ),
