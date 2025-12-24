@@ -6,4 +6,15 @@ class AppConstants {
 
 
   static const String onboardingDone = 'onboarding_done';
+  static const String myLibraryKey = 'myLibrary';
+
+}
+
+
+class OrderStatus {
+  static const delivered = 'Delivered';
+  static const pending = 'Pending';
+  static const cancelled = 'Cancelled';
+  static const delivering = 'Delivering';
+  static const prepared = 'Prepared';
 }

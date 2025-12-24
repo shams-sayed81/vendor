@@ -1,9 +1,13 @@
 import 'package:ebook/core/rouets/router_list.dart';
-import 'package:ebook/features/auth/ui/views/login_view.dart';
+import 'package:ebook/features/admin_dashboard/ui/admin_dashboard_view.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../splash.dart';
+import '../../features/auth/ui/views/sign_up_view.dart';
+import '../../features/super_admin/ui/super_admin_dashboard_view.dart';
+
+
+
 
 
 
@@ -26,7 +30,7 @@ abstract class AppRouter {
 
     _router = GoRouter(
       navigatorKey: navigatorKey,
-      initialLocation: LoginView.routeName,
+      initialLocation: SignUpView.routeName,
       routes: RoutesList.all,
     );
 

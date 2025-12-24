@@ -33,6 +33,11 @@ class AppTextStyles {
     color: AppColors.black,
     fontWeight: FontWeightHelper.regular,
   );
+  static TextStyle font20BlackRegular= InterTextStyle(
+    fontSize: 20.sp,
+    color: AppColors.black,
+    fontWeight: FontWeightHelper.regular,
+  );
 
   static TextStyle font25BlackRegular = InterTextStyle(
     fontSize: 25.sp,
@@ -49,8 +54,8 @@ class AppTextStyles {
 
   static TextStyle font14grayRegular = InterTextStyle(
     fontSize: 14.sp,
-    color: Colors.black45,
-    fontWeight: FontWeightHelper.regular,
+    color: Colors.black54,
+    fontWeight: FontWeightHelper.medium,
   );
 
 
@@ -70,6 +75,12 @@ class AppTextStyles {
 
   static TextStyle font25WhiteRegular = InterTextStyle(
     fontSize: 25.sp,
+    color: AppColors.white,
+    fontWeight: FontWeightHelper.regular,
+  );
+
+  static TextStyle font16WhiteRegular = InterTextStyle(
+    fontSize: 16.sp,
     color: AppColors.white,
     fontWeight: FontWeightHelper.regular,
   );

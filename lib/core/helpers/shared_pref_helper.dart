@@ -84,6 +84,12 @@ class SharedPrefHelper{
     return sharedPreferences.getString(key) ?? '';
   }
 
+  /// Gets a List<String> from SharedPreferences with given [key].
+  static Future<List<String>> getStringList(String key) async {
+    debugPrint('SharedPrefHelper : getStringList with key : $key');
+    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+    return sharedPreferences.getStringList(key) ?? [];
+  }
 
 
 }

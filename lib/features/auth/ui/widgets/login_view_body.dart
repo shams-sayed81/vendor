@@ -2,135 +2,145 @@ import 'package:ebook/core/helpers/spacing.dart';
 import 'package:ebook/core/theme/app_colors.dart';
 import 'package:ebook/core/theme/app_text_styles.dart';
 import 'package:ebook/core/widgets/custom_button.dart';
-import 'package:ebook/core/widgets/custom_outlined_button.dart';
 import 'package:ebook/core/widgets/custom_text_feild.dart';
+import 'package:ebook/features/auth/logic/auth_cubit.dart';
 import 'package:ebook/features/auth/ui/views/sign_up_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../../generated/l10n.dart';
 
-class LoginViewBody extends StatefulWidget {
+class LoginViewBody extends StatelessWidget {
   const LoginViewBody({super.key});
 
   @override
-  State<LoginViewBody> createState() => _LoginViewBodyState();
-}
-
-class _LoginViewBodyState extends State<LoginViewBody> {
-  late TextEditingController emailController;
-  late TextEditingController passController;
-
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    emailController=TextEditingController();
-    passController=TextEditingController();
-  }
-
-  @override
-  void dispose() {
-    // TODO: implement dispose
-    super.dispose();
-    emailController.dispose();
-    passController.dispose();
-  }
-  @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    return SingleChildScrollView(
-      padding: EdgeInsets.only(top: 100 , right: 16, left: 16),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.menu_book, color: AppColors.teal, size: 70.sp),
-          vGap(10),
-          Text(s.welcomeBack, style: AppTextStyles.font16BlackRegular),
-          vGap(10),
-          Text(s.signInToContinue, style: AppTextStyles.font14grayRegular),
-          vGap(20),
-          Align(
-            alignment: AlignmentDirectional.topStart,
-            child: Text(s.email, style: AppTextStyles.font16BlackBold),
-          ),
-          vGap(10),
-          CustomTextFormField(
-            controller: emailController,
-            hintText: 'your.email@emaple.com',
-            textInputType: TextInputType.emailAddress,
-            validator: (v) {},
-          ),
-          vGap(20),
-          Align(
-            alignment: AlignmentDirectional.topStart,
-            child: Text(s.password, style: AppTextStyles.font16BlackBold),
-          ),
-          vGap(10),
-          CustomTextFormField(
-            controller: passController,
-            hintText: '********',
-            textInputType: TextInputType.visiblePassword,
-            validator: (v) {},
-          ),
-          Align(
-            alignment: AlignmentDirectional.topEnd,
-            child: TextButton(
-              onPressed: () {},
-              child: Text(
-                s.forgotPassword,
-                style: AppTextStyles.font16BlackBold.copyWith(
-                  color: AppColors.teal,
-                ),
+    final cubit = context.read<AuthCubit>();
+
+    return Center(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 40.h),
+        child: Container(
+          width: 500.w, // Max width for larger screens, responsive on mobile
+          padding: EdgeInsets.all(32.w),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24.r),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withAlpha((0.05 * 255).toInt()),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
               ),
-            ),
-          ),
-          vGap(10),
-          CustomButton(text: s.login, onPressed: () {}),
-          vGap(20),
-          Row(
-            children: [
-              Expanded(child: Divider(color: AppColors.grey, thickness: 1)),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12),
-                child: Text(
-                  s.orContinueWith,
-                  style: AppTextStyles.font14grayRegular,
-                ),
-              ),
-              Expanded(child: Divider(color: AppColors.grey, thickness: 1)),
             ],
           ),
-          vGap(20),
-          CustomOutlinedButton(
-            onPressed: () {},
-            icon: SvgPicture.asset('assets/images/google.svg', width: 30),
-            text: 'Google',
-          ),
-          vGap(10),
-          CustomOutlinedButton(
-            onPressed: () {},
-            icon: SvgPicture.asset('assets/images/ios.svg', width: 30),
-            text: 'Apple ID',
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(s.dontHaveAnAccount, style: AppTextStyles.font14grayRegular),
-              TextButton(
-                onPressed: () => context.go(SignUpView.routeName),
-                child: Text(
-                  s.signUp,
+          child: Form(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  s.login,
                   style: AppTextStyles.font16BlackBold.copyWith(
-                    color: AppColors.teal,
+                    fontSize: 28.sp,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
-              ),
-            ],
+                vGap(8),
+                Text(
+                  s.enterEmailPassword,
+                  style: AppTextStyles.font14grayRegular.copyWith(
+                    fontSize: 16.sp,
+                    color: Colors.blueGrey[400],
+                  ),
+                ),
+                vGap(32),
+                Text(
+                  s.email,
+                  style: AppTextStyles.font16BlackBold.copyWith(fontSize: 14.sp),
+                ),
+                vGap(8),
+                CustomTextFormField(
+                  controller: cubit.loginEmailController,
+                  hintText: s.emailHint,
+                  textInputType: TextInputType.emailAddress,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) return s.requiredField;
+                    if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
+                      return s.invalidEmail;
+                    }
+                    return null;
+                  },
+                ),
+                vGap(20),
+                Text(
+                  s.password,
+                  style: AppTextStyles.font16BlackBold.copyWith(fontSize: 14.sp),
+                ),
+                vGap(8),
+                CustomTextFormField(
+                  controller: cubit.loginPasswordController,
+                  hintText: s.passwordHint,
+                  textInputType: TextInputType.visiblePassword,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) return s.requiredField;
+                    if (value.length < 8) return s.passwordTooShort;
+                    return null;
+                  },
+                ),
+                vGap(24),
+                CustomButton(
+                  text: s.login,
+                  radius: 12.r,
+                  height: 56.h,
+                  onPressed: () {
+                    // Trigger validation if needed, or rely on form
+                    cubit.login();
+                  },
+                ),
+                vGap(32),
+                Center(
+                  child: Text(
+                    s.dontHaveAnAccount,
+                    style: AppTextStyles.font14grayRegular.copyWith(
+                      color: Colors.blueGrey[400],
+                    ),
+                  ),
+                ),
+                vGap(16),
+                SizedBox(
+                  width: double.infinity,
+                  height: 52.h,
+                  child: OutlinedButton(
+                    onPressed: () => context.push(SignUpView.routeName),
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(color: AppColors.grey.withAlpha((0.5 * 255).toInt())),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.auto_awesome, color: Colors.orangeAccent, size: 20),
+                        hGap(8),
+                        Text(
+                          s.createAccount,
+                          style: AppTextStyles.font16BlackBold.copyWith(
+                            fontSize: 14.sp,
+                            color: AppColors.teal,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ],
+        ),
       ),
     );
   }

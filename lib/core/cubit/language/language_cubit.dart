@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 
@@ -32,6 +34,8 @@ class LanguageCubit extends Cubit<LanguageState> {
   }
 
   String get locale => (isArabic ?? true) ? "ar" : "en";
+  TextDirection get textDirection => (isArabic ?? true) ? TextDirection.rtl : TextDirection.ltr;
+
 
   void toggleLanguage() async {
     isFirstLogin = true;

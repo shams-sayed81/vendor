@@ -44,7 +44,13 @@ dependencies:
   intl: ^0.20.2
   intl_utils: ^2.8.13
   flutter_svg: ^2.2.3
-
+  flutter_rating_bar: ^4.0.1
+  fl_chart: ^1.1.1
+  syncfusion_flutter_pdfviewer: ^32.1.19
+  font_awesome_flutter: ^10.12.0
+  flag_secure: ^2.0.2
+  flutter_windowmanager:
+    path: ./packages/flutter_windowmanager
 dev_dependencies:
   flutter_test:
     sdk: flutter

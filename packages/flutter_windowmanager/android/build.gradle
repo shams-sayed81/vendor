@@ -1,0 +1,24 @@
+group 'io.adaptant.labs.flutter_windowmanager'
+version '1.0'
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace "com.adapted.flutter_windowmanager"
+    compileSdkVersion 33
+
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion 33
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    lintOptions {
+        disable 'InvalidPackage'
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}

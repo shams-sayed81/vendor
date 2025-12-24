@@ -9,8 +9,9 @@ class CustomTextFormField extends StatefulWidget {
     super.key,
     this.hintText,
     required this.textInputType,
-    required this.validator,
+     this.validator,
     this.icon,
+    this.suffixIcon,
     this.initialValue,
     this.maxLines,
     this.onChanged,
@@ -19,10 +20,12 @@ class CustomTextFormField extends StatefulWidget {
     this.labelText,
     this.inputFormatters,
     this.hintWidget,
+    this.enabled = true,
   });
   final String? labelText;
   final int? maxLines;
   final IconData? icon;
+  final Widget? suffixIcon;
   final String? hintText;
   final int? minLines;
   final TextInputType textInputType;
@@ -32,13 +35,14 @@ class CustomTextFormField extends StatefulWidget {
   final TextEditingController? controller;
   final List<TextInputFormatter>? inputFormatters;
   final Widget? hintWidget;
+  final bool enabled;
+
   @override
   State<CustomTextFormField> createState() => _CustomTextFormFieldState();
 }
 
 class _CustomTextFormFieldState extends State<CustomTextFormField> {
   late bool _isObscured;
-  late bool? showFields = false;
 
   @override
   void initState() {
@@ -55,50 +59,47 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       inputFormatters: widget.inputFormatters,
       onChanged: widget.onChanged,
       cursorColor: AppColors.teal,
+      enabled: widget.enabled,
       maxLines: widget.maxLines ?? 1,
       minLines: widget.minLines ?? 1,
       keyboardType: widget.textInputType,
       textAlign: TextAlign.start,
       style: AppTextStyles.font16BlackBold,
-
-      validator:
-      widget.validator ??
-              (value) {
+      validator: widget.validator ??
+          (value) {
             if (value == null || value.isEmpty) {
               return S.of(context).requiredField;
             }
             return null;
           },
-
       decoration: InputDecoration(
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: AppColors.red, width: 1),
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.red, width: 1),
         ),
         errorStyle: AppTextStyles.font14BlackRegular.copyWith(
           color: AppColors.red,
           height: 1.2,
-          overflow: TextOverflow.visible,
         ),
         errorMaxLines: 3,
         labelText: widget.labelText,
         hintText: widget.hintText,
-        hint: widget.hintWidget,
-
         labelStyle: AppTextStyles.font16BlackBold.copyWith(
           color: AppColors.grey,
           fontWeight: FontWeight.w500,
         ),
         hintStyle: AppTextStyles.font14WhiteRegular.copyWith(color: AppColors.grey),
         filled: true,
-        fillColor: AppColors.grey.withAlpha((0.2 * 255).toInt()),
+        fillColor: widget.enabled ? AppColors.white : AppColors.grey.withAlpha((0.1 * 255).toInt()),
         border: _buildBorder(),
         enabledBorder: _buildBorder(),
         focusedBorder: _buildBorder(focused: true),
-        suffixIcon: _buildPrefixIcon(),
+        disabledBorder: _buildBorder(),
+        prefixIcon: _buildPrefixIcon(),
+        suffixIcon: _buildSuffixIcon(),
         contentPadding: const EdgeInsets.symmetric(
-          vertical: 10,
-          horizontal: 10,
+          vertical: 16,
+          horizontal: 16,
         ),
       ),
     );
@@ -106,10 +107,21 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
 
   Widget? _buildPrefixIcon() {
     if (widget.icon != null) {
-      return Icon(widget.icon, color: AppColors.grey);
+      return Icon(widget.icon, color: AppColors.grey, size: 20);
     } else if (widget.textInputType == TextInputType.emailAddress) {
-      return Icon(Icons.email_outlined, color: AppColors.grey);
+      return const Icon(Icons.email_outlined, color: AppColors.grey, size: 20);
     } else if (widget.textInputType == TextInputType.visiblePassword) {
+      return const Icon(Icons.lock_outline, color: AppColors.grey, size: 20);
+    } else if (widget.textInputType == TextInputType.name) {
+      return const Icon(Icons.person_outline, color: AppColors.grey, size: 20);
+    } else if (widget.textInputType == TextInputType.phone) {
+      return const Icon(Icons.phone_outlined, color: AppColors.grey, size: 20);
+    }
+    return null;
+  }
+
+  Widget? _buildSuffixIcon() {
+    if (widget.textInputType == TextInputType.visiblePassword) {
       return GestureDetector(
         onTap: () {
           setState(() {
@@ -117,18 +129,24 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           });
         },
         child: Icon(
-          _isObscured ? Icons.visibility_off : Icons.visibility,
+          _isObscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
           color: AppColors.grey,
+          size: 20,
         ),
       );
     }
-    return null;
+    return widget.suffixIcon;
   }
 
   OutlineInputBorder _buildBorder({bool focused = false}) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
-     borderSide:focused? BorderSide(color: AppColors.grey, width: 3) :BorderSide.none
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(
+        color: focused ? AppColors.teal : AppColors.grey.withAlpha((0.5 * 255).toInt()),
+        width: focused ? 1.5 : 1,
+      ),
     );
   }
 }
+
+

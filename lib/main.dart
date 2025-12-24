@@ -1,3 +1,4 @@
+import 'package:ebook/features/admin_dashboard/logic/admin_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -6,6 +7,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'core/cubit/language/language_cubit.dart';
 
 import 'core/rouets/app_router.dart';
+import 'features/home/manager/home_cubit.dart';
+import 'features/home/ui/widgets/manager/bottom_nav_bar_cubit.dart';
+import 'features/home/manager/favorites/favorites_cubit.dart';
+import 'features/cart/logic/cart_cubit.dart';
 import 'generated/l10n.dart';
 
 
@@ -16,6 +21,11 @@ void main() async {
     MultiBlocProvider(
       providers: [
         BlocProvider<LanguageCubit>(create: (context) => LanguageCubit()),
+        BlocProvider<BottomNavBarCubit>(create: (context) => BottomNavBarCubit()),
+        BlocProvider<AdminCubit>(create: (context) => AdminCubit()),
+        BlocProvider<HomeCubit>(create: (context) => HomeCubit()),
+        BlocProvider<FavoritesCubit>(create: (context) => FavoritesCubit()),
+        BlocProvider<CartCubit>(create: (context) => CartCubit()),
       ],
       child: const MyApp(),
     ),
